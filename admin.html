@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | xLW Store</title>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+  <style>
+    body{margin:0;padding:20px;background:#080d18;color:white;font-family:Arial,sans-serif}
+    .box{max-width:900px;margin:35px auto;background:#111a2b;padding:22px;border-radius:14px}
+    h1{color:#fbbf24}
+    input,button,select{padding:12px;border:0;border-radius:8px;margin:5px}
+    input{width:90%;max-width:350px}
+    button{background:#fbbf24;font-weight:bold;cursor:pointer}
+    .order{background:#1c2940;padding:15px;margin:12px 0;border-radius:10px}
+    .muted{color:#aab5c8}
+    #panel{display:none}
+    #message{color:#fbbf24}
+  </style>
+</head>
+<body>
+<div class="box">
+  <h1>xLW Store</h1>
+  <h2>Panel administrativo</h2>
+
+  <section id="login">
+    <input id="email" type="email" placeholder="Correo administrador"><br>
+    <input id="password" type="password" placeholder="Contraseña"><br>
+    <button id="loginBtn">Iniciar sesión</button>
+  </section>
+
+  <p id="message"></p>
+
+  <section id="panel">
+    <button id="refreshBtn">Actualizar pedidos</button>
+    <button id="logoutBtn">Cerrar sesión</button>
+    <div id="orders"></div>
+  </section>
+</div>
+
+<script>
+const client = new Appwrite.Client()
+  .setEndpoint("https://nyc.cloud.appwrite.io/v1")
+  .setProject("6b2049cb00044e37a048");
+
+const account = new Appwrite.Account(client);
+
+let jwt = "";
+
+const message = document.getElementById("message");
+const login = document.getElementById("login");
+const panel = document.getElementById("panel");
+const ordersBox = document.getElementById("orders");
+
+async function getToken() {
+  const result = await account.createJWT();
+  jwt = result.jwt;
+  return jwt;
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  message.textContent = "Verificando acceso...";
+
+  try {
+    await account.createEmailPasswordSession(
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+
+    await getToken();
+
+    const response = await fetch("/.netlify/functions/admin-orders", {
+      headers: { Authorization: "Bearer " + jwt }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Acceso denegado");
+
+    login.style.display = "none";
+    panel.style.display = "block";
+    message.textContent = "Sesión iniciada";
+    showOrders(data.orders || []);
+
+  } catch (error) {
+    message.textContent = error.message || "No se pudo iniciar sesión";
+  }
+};
+
+function showOrders(orders) {
+  ordersBox.replaceChildren();
+
+  if (!orders.length) {
+    ordersBox.textContent = "No hay pedidos registrados.";
+    return;
+  }
+
+  orders.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "UID: " + order.uid +
+      " | Jugador: " + order.nickname +
+      " | Paquete: " + order.package +
+      " | Valor: " + order.amount +
+      " | Pago: " + order.method +
+      " | WhatsApp: " + order.whatsapp;
+
+    const status = document.createElement("p");
+    status.className = "muted";
+    status.textContent = "Estado: " + order.status;
+
+    const select = document.createElement("select");
+
+    ["pendiente", "completado", "rechazado"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+
+    select.value = order.status || "pendiente";
+
+    const save = document.createElement("button");
+    save.textContent = "Guardar estado";
+
+    save.onclick = async () => {
+      try {
+        await getToken();
+
+        const response = await fetch("/.netlify/functions/admin-update", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + jwt
+          },
+          body: JSON.stringify({
+            id: order.$id,
+            status: select.value
+          })
+        });
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+
+        status.textContent = "Estado: " + select.value;
+        message.textContent = "Pedido actualizado";
+      } catch (error) {
+        message.textContent = error.message || "Error al actualizar";
+      }
+    };
+
+    card.append(details, status, select, save);
+    ordersBox.appendChild(card);
+  });
+}
+
+document.getElementById("refreshBtn").onclick = async () => {
+  try {
+    await getToken();
+    const response = await fetch("/.netlify/functions/admin-orders", {
+      headers: { Authorization: "Bearer " + jwt }
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    showOrders(data.orders || []);
+    message.textContent = "Pedidos actualizados";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  try {
+    await account.deleteSession("current");
+  } catch (error) {}
+
+  jwt = "";
+  panel.style.display = "none";
+  login.style.display = "block";
+  ordersBox.replaceChildren();
+  document.getElementById("password").value = "";
+  message.textContent = "Sesión cerrada";
+};
+</script>
+</body>
+</html>
