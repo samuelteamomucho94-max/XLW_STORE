@@ -47,7 +47,7 @@ export default async (request) => {
           "X-Appwrite-Key": key
         },
         body: JSON.stringify({
-          rowId: "unique()",
+          rowId: crypto.randomUUID()
           data: {
             uid: String(uid),
             nickname: String(nickname).slice(0, 100),
