@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>xLW Store — Centro de Recargas Free Fire</title>
+    <meta
+      name="description"
+      content="Centro de recargas de diamantes para Free Fire con verificación de ID en tiempo real y pago directo por Nequi, PayPal y Binance."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --font-display: 'Outfit', system-ui, sans-serif;
+        --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+      }
+      h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+      }
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#0B0D12] text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0D12]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+        <a
+          href="#top"
+          class="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+        >
+          xLW Store
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#verificar-id" class="hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0">Verificar ID</a>
+          <a href="#paquetes" class="hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0">Paquetes</a>
+          <a href="#pagos" class="hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0">Pagos</a>
+          <a href="#como-recargar" class="hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0">Cómo recargar</a>
+        </nav>
+
+        <div class="shrink-0">
+          <a
+            href="#recarga"
+            class="inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            Recargar ahora
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="top" class="border-b border-white/10">
+        <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+          <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="flex flex-col justify-center lg:col-span-7">
+              <p class="text-xs font-medium tracking-wide text-amber-400">
+                Free Fire · Centro de Recargas Directas
+              </p>
+              <h1 class="mt-3 font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white">
+                Recarga tus diamantes de Free Fire sin intermediarios
+              </h1>
+              <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+                Verifica tu ID de jugador al instante, paga directo por Nequi, PayPal o Binance y envía tu comprobante por WhatsApp con todos los datos de tu orden ya listos.
+              </p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  href="#recarga"
+                  class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
+                >
+                  Elegir paquete
+                </a>
+                <a
+                  href="#como-recargar"
+                  class="inline-flex min-h-[44px] items-center rounded-lg border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-slate-200 hover:bg-white/[0.07] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                >
+                  Cómo funciona
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="flex h-64 w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#162032] via-[#121722] to-[#0B0D12] p-8 text-center sm:h-80 lg:h-full lg:min-h-[300px]">
+                <svg class="h-20 w-20 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h12l4 6-10 13L2 9Z" />
+                  <path d="M11 3 8 9l4 13 4-13-3-6" />
+                  <path d="M2 9h20" />
+                </svg>
+                <p class="mt-4 font-display text-xl font-bold text-white">xLW Store</p>
+                <p class="mt-1 text-sm text-slate-300">Recargas rápidas por UID · COP y USD</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
+            <div>
+              <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">01.</p>
+              <h2 class="mt-1 font-display text-base font-semibold text-white">Detección de ID en tiempo real</h2>
+              <p class="mt-1 text-sm text-slate-400">Buscamos tu Nickname en Free Fire mientras escribes tu UID.</p>
+            </div>
+            <div>
+              <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">02.</p>
+              <h2 class="mt-1 font-display text-base font-semibold text-white">Nequi, PayPal y Binance</h2>
+              <p class="mt-1 text-sm text-slate-400">Precios claros en COP y USD con copia rápida de cuenta y monto.</p>
+            </div>
+            <div>
+              <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">03.</p>
+              <h2 class="mt-1 font-display text-base font-semibold text-white">Envío directo a WhatsApp</h2>
+              <p class="mt-1 text-sm text-slate-400">Mensaje prellenado hacia +57 314 854 8582 para adjuntar tu captura.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zona principal de recarga -->
+      <div id="recarga" class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <!-- Columna izquierda: Verificador + Catálogo -->
+          <div class="lg:col-span-7">
+            <!-- Paso 1: Verificar ID -->
+            <section id="verificar-id" class="rounded-xl border border-white/10 bg-[#141821] p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">Paso 01</p>
+                  <h2 class="mt-1 font-display text-xl font-bold text-white">Verifica tu ID de Jugador</h2>
+                </div>
+                <a
+                  href="https://pagostore.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-400 hover:text-amber-300"
+                >
+                  Consultar en PagoStore ↗
+                </a>
+              </div>
+
+              <p class="mt-1.5 text-sm text-slate-300">
+                Ingresa tu UID de Free Fire para detectar tu nombre de jugador automáticamente en tiempo real.
+              </p>
+
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <div class="sm:col-span-7">
+                  <label for="player-uid-input" class="block text-xs font-medium text-slate-300">
+                    ID de Jugador (UID)
+                  </label>
+                  <div class="mt-1.5 flex gap-2">
+                    <input
+                      id="player-uid-input"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="Ej: 219110511"
+                      class="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-slate-500 tabular-nums focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                    />
+                    <button
+                      id="verify-btn"
+                      type="button"
+                      class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white hover:bg-white/[0.12] disabled:opacity-45 whitespace-nowrap shrink-0"
+                    >
+                      Verificar
+                    </button>
+                  </div>
+                  <p id="uid-error" class="mt-1.5 hidden text-xs font-medium text-rose-400"></p>
+                </div>
+
+                <div class="sm:col-span-5">
+                  <label for="player-nickname-input" class="block text-xs font-medium text-slate-300">
+                    Nickname detectado
+                  </label>
+                  <input
+                    id="player-nickname-input"
+                    type="text"
+                    maxlength="32"
+                    placeholder="Se completa automáticamente"
+                    class="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400 read-only:border-emerald-500/40 read-only:bg-emerald-950/20"
+                  />
+                  <p id="nickname-error" class="mt-1.5 hidden text-xs font-medium text-rose-400"></p>
+                </div>
+              </div>
+
+              <div class="mt-4 border-t border-white/10 pt-3.5">
+                <p id="verification-status" class="text-xs text-slate-400">
+                  Ingresa tu ID numérico de Free Fire (7 a 12 dígitos).
+                </p>
+              </div>
+            </section>
+
+            <!-- Paso 2: Paquetes -->
+            <section id="paquetes" class="mt-8">
+              <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">Paso 02</p>
+                  <h2 class="mt-1 font-display text-2xl font-bold text-white">Paquetes de Diamantes</h2>
+                  <p class="mt-1 text-sm text-slate-300">Elige la cantidad que deseas recargar en tu cuenta.</p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#141821] p-1">
+                  <button
+                    id="currency-cop-btn"
+                    type="button"
+                    class="min-h-[36px] rounded-md bg-amber-400 px-3 py-1.5 text-xs font-semibold text-slate-950 whitespace-nowrap"
+                  >
+                    Pesos (COP)
+                  </button>
+                  <button
+                    id="currency-usd-btn"
+                    type="button"
+                    class="min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap"
+                  >
+                    Dólares (USD)
+                  </button>
+                </div>
+              </div>
+
+              <div id="packages-grid" class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+            </section>
+          </div>
+
+          <!-- Columna derecha: Checkout -->
+          <aside id="pagos" class="lg:col-span-5 lg:sticky lg:top-20">
+            <div class="rounded-xl border border-white/10 bg-[#141821] p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-mono text-xs font-medium text-amber-400 tabular-nums">Paso 03</p>
+                  <h2 class="mt-1 font-display text-xl font-bold text-white">Pago y Confirmación</h2>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xs text-slate-400">Orden actual</span>
+                  <div class="mt-0.5 flex items-center justify-end gap-1.5">
+                    <span id="order-code-label" class="font-mono text-sm font-semibold text-white tabular-nums">#XLW-4821</span>
+                    <button
+                      id="regen-order-btn"
+                      type="button"
+                      title="Generar nueva orden"
+                      class="rounded px-1.5 py-0.5 text-xs text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                    >
+                      ↻
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Métodos de pago -->
+              <div class="mt-5">
+                <span class="block text-xs font-medium text-slate-300">Elige tu método de pago</span>
+                <div class="mt-2 grid grid-cols-3 gap-1.5 rounded-lg border border-white/10 bg-[#0B0D12] p-1">
+                  <button data-method="nequi" type="button" class="payment-tab min-h-[40px] rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-slate-950">Nequi</button>
+                  <button data-method="paypal" type="button" class="payment-tab min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white">PayPal</button>
+                  <button data-method="binance" type="button" class="payment-tab min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white">Binance</button>
+                </div>
+              </div>
+
+              <!-- Datos del método seleccionado -->
+              <div class="mt-4 rounded-lg border border-white/10 bg-[#0B0D12] p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p id="account-label" class="text-xs text-slate-400">Número de Nequi</p>
+                    <p id="account-value" class="mt-1 truncate font-mono text-sm font-semibold text-white tabular-nums">3148548582</p>
+                  </div>
+                  <button
+                    id="copy-account-btn"
+                    type="button"
+                    class="inline-flex min-h-[36px] items-center rounded-md border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/[0.1] shrink-0"
+                  >
+                    Copiar
+                  </button>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                  <div>
+                    <p class="text-xs text-slate-400">Monto exacto a transferir</p>
+                    <p id="exact-amount-label" class="mt-0.5 font-mono text-base font-semibold text-amber-400 tabular-nums">$ 9.800 COP</p>
+                  </div>
+                  <button
+                    id="copy-amount-btn"
+                    type="button"
+                    class="inline-flex min-h-[36px] items-center rounded-md border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/[0.1] shrink-0"
+                  >
+                    Copiar monto
+                  </button>
+                </div>
+
+                <p id="method-instruction" class="mt-3 text-xs leading-relaxed text-slate-300"></p>
+                <p id="method-proof-note" class="mt-1.5 text-xs leading-relaxed text-amber-300/90"></p>
+              </div>
+
+              <!-- WhatsApp cliente -->
+              <div class="mt-4">
+                <label for="customer-whatsapp-input" class="block text-xs font-medium text-slate-300">
+                  Tu número de WhatsApp (por si algo sale mal)
+                </label>
+                <input
+                  id="customer-whatsapp-input"
+                  type="tel"
+                  inputmode="tel"
+                  placeholder="Ej: 310 456 7890"
+                  class="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-slate-500 tabular-nums focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                />
+                <p id="whatsapp-error" class="mt-1.5 hidden text-xs font-medium text-rose-400"></p>
+              </div>
+
+              <!-- Resumen y vista previa -->
+              <div class="mt-5 border-t border-white/10 pt-4">
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">Paquete</span>
+                    <span id="summary-package" class="font-medium text-white">341 Diamantes</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">ID Jugador</span>
+                    <span id="summary-player" class="font-mono text-white tabular-nums">Pendiente</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">Total</span>
+                    <span id="summary-total" class="font-mono text-sm font-semibold text-amber-400 tabular-nums">$ 9.800 COP</span>
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs font-medium text-slate-400">Vista previa del mensaje a WhatsApp</p>
+                <pre id="whatsapp-preview" class="mt-2 whitespace-pre-wrap rounded-lg border border-white/10 bg-[#0B0D12] p-3 font-mono text-[11px] leading-relaxed text-slate-300"></pre>
+              </div>
+
+              <a
+                id="send-whatsapp-link"
+                href="#recarga"
+                class="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-amber-400 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors"
+              >
+                Enviar Comprobante y Recargar
+              </a>
+
+              <p class="mt-2.5 text-center text-xs text-slate-400">
+                Se abrirá tu WhatsApp hacia +57 314 854 8582. Solo presiona Enviar y adjunta tu captura.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Guía rápida -->
+      <section id="como-recargar" class="border-t border-white/10">
+        <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
+          <p class="text-xs font-medium text-amber-400">Guía rápida</p>
+          <h2 class="mt-1 font-display text-2xl font-bold text-white">Cómo completar tu recarga en 3 pasos</h2>
+
+          <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div class="border-t border-white/10 pt-4">
+              <p class="font-mono text-xs font-semibold text-amber-400 tabular-nums">01.</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-white">Ingresa tu ID y paquete</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                Escribe tu UID de Free Fire para verificar tu Nickname automáticamente y elige entre 110 y 6.160 diamantes.
+              </p>
+            </div>
+            <div class="border-t border-white/10 pt-4">
+              <p class="font-mono text-xs font-semibold text-amber-400 tabular-nums">02.</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-white">Realiza el pago directo</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                Transfiere el monto exacto a Nequi (3148548582), PayPal o Binance y guarda la captura del comprobante.
+              </p>
+            </div>
+            <div class="border-t border-white/10 pt-4">
+              <p class="font-mono text-xs font-semibold text-amber-400 tabular-nums">03.</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-white">Confirma por WhatsApp</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                Pulsa Enviar Comprobante y Recargar. El chat se abre con los datos listos para que solo adjuntes la captura.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#090B0F]">
+      <div class="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6">
+        <div>
+          <span class="font-display text-sm font-semibold text-white">xLW Store</span>
+          <span class="mx-2 text-slate-600">·</span>
+          <span>Centro de recargas para Free Fire</span>
+        </div>
+        <a
+          href="https://wa.me/573148548582"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-slate-300 hover:text-amber-400"
+        >
+          Soporte WhatsApp: +57 314 854 8582
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const WHATSAPP_STORE = '573148548582';
+
+        const PACKAGES = [
+          { id: 'ff-110', diamonds: 110, label: '110 Diamantes', tier: 'Inicial', cop: 3100, copFmt: '3.100', usd: 0.99, usdFmt: '0,99' },
+          { id: 'ff-341', diamonds: 341, label: '341 Diamantes', tier: 'Popular', cop: 9800, copFmt: '9.800', usd: 3.08, usdFmt: '3,08', tag: 'Más elegido' },
+          { id: 'ff-572', diamonds: 572, label: '572 Diamantes', tier: 'Escuadra', cop: 15600, copFmt: '15.600', usd: 4.95, usdFmt: '4,95' },
+          { id: 'ff-1166', diamonds: 1166, label: '1.166 Diamantes', tier: 'Competitivo', cop: 29600, copFmt: '29.600', usd: 9.19, usdFmt: '9,19' },
+          { id: 'ff-2398', diamonds: 2398, label: '2.398 Diamantes', tier: 'Veterano', cop: 57800, copFmt: '57.800', usd: 18.2, usdFmt: '18,20' },
+          { id: 'ff-6160', diamonds: 6160, label: '6.160 Diamantes', tier: 'Maestro', cop: 144180, copFmt: '144.180', usd: 45.4, usdFmt: '45,40', tag: 'Máximo ahorro' }
+        ];
+
+        const METHODS = {
+          nequi: {
+            name: 'Nequi',
+            accountLabel: 'Número de Nequi',
+            accountValue: '3148548582',
+            currency: 'COP',
+            instruction: 'Transfiere el valor exacto en pesos colombianos (COP) al número Nequi indicado y guarda la captura del comprobante.',
+            proofNote: 'Es obligatorio enviar tu comprobante y dejar tu número de WhatsApp por si algo sale mal.'
+          },
+          paypal: {
+            name: 'PayPal',
+            accountLabel: 'Correo de PayPal',
+            accountValue: 'andresdavidmartinez190@gmail.com',
+            currency: 'USD',
+            instruction: 'Envía el monto exacto en dólares (USD) a la cuenta PayPal indicada y toma captura de pantalla del pago completado.',
+            proofNote: 'Se requiere captura (cap) de pago obligatoria para validar tu transacción.'
+          },
+          binance: {
+            name: 'Binance',
+            accountLabel: 'Correo de Binance Pay',
+            accountValue: 'evertupapa2015@gmail.com',
+            currency: 'USD',
+            instruction: 'Realiza el envío en USDT por Binance Pay al correo indicado y guarda la captura de confirmación.',
+            proofNote: 'Se requiere captura (cap) de pago obligatoria para acreditar los diamantes.'
+          }
+        };
+
+        let selectedPkg = PACKAGES[1];
+        let displayCurrency = 'COP';
+        let activeMethod = 'nequi';
+        let orderCode = String(Math.floor(1000 + Math.random() * 9000));
+        let lookupTimer = null;
+        let lookupController = null;
+        let lastDetectedUid = '';
+        const playerCache = new Map();
+
+        const uidInput = document.getElementById('player-uid-input');
+        const nicknameInput = document.getElementById('player-nickname-input');
+        const verifyBtn = document.getElementById('verify-btn');
+        const verificationStatus = document.getElementById('verification-status');
+        const uidError = document.getElementById('uid-error');
+        const nicknameError = document.getElementById('nickname-error');
+        const packagesGrid = document.getElementById('packages-grid');
+        const copBtn = document.getElementById('currency-cop-btn');
+        const usdBtn = document.getElementById('currency-usd-btn');
+        const orderCodeLabel = document.getElementById('order-code-label');
+        const regenOrderBtn = document.getElementById('regen-order-btn');
+        const accountLabel = document.getElementById('account-label');
+        const accountValue = document.getElementById('account-value');
+        const exactAmountLabel = document.getElementById('exact-amount-label');
+        const methodInstruction = document.getElementById('method-instruction');
+        const methodProofNote = document.getElementById('method-proof-note');
+        const copyAccountBtn = document.getElementById('copy-account-btn');
+        const copyAmountBtn = document.getElementById('copy-amount-btn');
+        const whatsappInput = document.getElementById('customer-whatsapp-input');
+        const whatsappError = document.getElementById('whatsapp-error');
+        const summaryPackage = document.getElementById('summary-package');
+        const summaryPlayer = document.getElementById('summary-player');
+        const summaryTotal = document.getElementById('summary-total');
+        const whatsappPreview = document.getElementById('whatsapp-preview');
+        const sendWhatsappLink = document.getElementById('send-whatsapp-link');
+
+        // Despierta el servicio de consulta en segundo plano
+        fetch('https://auraffxserverinfocheckerapi.onrender.com/health').catch(function () {});
+
+        function buildMessage(forPreview) {
+          const method = METHODS[activeMethod];
+          const amountText = method.currency === 'COP'
+            ? '$ ' + selectedPkg.copFmt + ' COP'
+            : '$ ' + selectedPkg.usdFmt + ' USD';
+          const uidVal = uidInput.value.trim() || (forPreview ? '219110511' : '');
+          const nickVal = nicknameInput.value.trim() || (forPreview ? 'TuNickname' : '');
+          const phoneVal = whatsappInput.value.trim() || (forPreview ? '310...' : '');
+          const playerLine = nickVal ? uidVal + ' (' + nickVal + ')' : uidVal;
+
+          return [
+            'Hola xLW Store, quiero confirmar mi recarga:',
+            '- Orden: #XLW-' + orderCode,
+            '- ID Jugador: ' + playerLine,
+            '- Paquete: ' + selectedPkg.label,
+            '- Pago: ' + method.name + ' (' + amountText + ')',
+            '- Mi WhatsApp: ' + phoneVal,
+            '(Adjunto mi captura de pago aquí 👇)'
+          ].join('\n');
+        }
+
+        function renderPackages() {
+          packagesGrid.replaceChildren();
+          PACKAGES.forEach(function (pkg) {
+            const isSelected = pkg.id === selectedPkg.id;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'flex flex-col rounded-xl border p-4 text-left transition-all ' +
+              (isSelected ? 'border-amber-400 bg-[#191F2C]' : 'border-white/10 bg-[#141821] hover:border-white/25');
+
+            const thumb = document.createElement('div');
+            thumb.className = 'flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg bg-gradient-to-br from-[#162032] to-[#0B0D12] p-4';
+            thumb.innerHTML = '<svg class="h-9 w-9 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg>';
+
+            const diamBadge = document.createElement('span');
+            diamBadge.className = 'mt-2 font-mono text-sm font-semibold text-white tabular-nums';
+            diamBadge.textContent = pkg.diamonds.toLocaleString('es-CO') + ' Diamantes';
+            thumb.appendChild(diamBadge);
+
+            const metaRow = document.createElement('div');
+            metaRow.className = 'mt-3.5 flex items-center justify-between gap-2 text-xs text-slate-400';
+            const tierSpan = document.createElement('span');
+            tierSpan.textContent = 'Free Fire · ' + pkg.tier;
+            metaRow.appendChild(tierSpan);
+            if (pkg.tag) {
+              const tagSpan = document.createElement('span');
+              tagSpan.className = 'font-medium text-amber-400';
+              tagSpan.textContent = pkg.tag;
+              metaRow.appendChild(tagSpan);
+            }
+
+            const title = document.createElement('h3');
+            title.className = 'mt-1 font-display text-lg font-semibold text-white';
+            title.textContent = pkg.label;
+
+            const priceRow = document.createElement('div');
+            priceRow.className = 'mt-3 flex items-baseline justify-between gap-2 border-t border-white/10 pt-3';
+
+            const prices = document.createElement('div');
+            const primaryPrice = document.createElement('p');
+            primaryPrice.className = 'font-mono text-base font-semibold text-white tabular-nums';
+            primaryPrice.textContent = displayCurrency === 'COP' ? '$ ' + pkg.copFmt + ' COP' : '$ ' + pkg.usdFmt + ' USD';
+
+            const secondaryPrice = document.createElement('p');
+            secondaryPrice.className = 'mt-0.5 font-mono text-xs text-slate-400 tabular-nums';
+            secondaryPrice.textContent = displayCurrency === 'COP' ? '$ ' + pkg.usdFmt + ' USD' : '$ ' + pkg.copFmt + ' COP';
+            prices.append(primaryPrice, secondaryPrice);
+
+            const statusText = document.createElement('span');
+            statusText.className = 'text-xs font-semibold ' + (isSelected ? 'text-amber-400' : 'text-slate-400');
+            statusText.textContent = isSelected ? '✓ Elegido' : 'Seleccionar';
+
+            priceRow.append(prices, statusText);
+            card.append(thumb, metaRow, title, priceRow);
+
+            card.addEventListener('click', function () {
+              selectedPkg = pkg;
+              renderPackages();
+              updateCheckoutUI();
+            });
+
+            packagesGrid.appendChild(card);
+          });
+        }
+
+        function updateCheckoutUI() {
+          const method = METHODS[activeMethod];
+          const amountText = method.currency === 'COP'
+            ? '$ ' + selectedPkg.copFmt + ' COP'
+            : '$ ' + selectedPkg.usdFmt + ' USD';
+
+          orderCodeLabel.textContent = '#XLW-' + orderCode;
+          accountLabel.textContent = method.accountLabel;
+          accountValue.textContent = method.accountValue;
+          exactAmountLabel.textContent = amountText;
+          methodInstruction.textContent = method.instruction;
+          methodProofNote.textContent = method.proofNote;
+
+          summaryPackage.textContent = selectedPkg.label;
+          const uidVal = uidInput.value.trim();
+          const nickVal = nicknameInput.value.trim();
+          summaryPlayer.textContent = uidVal ? (nickVal ? uidVal + ' (' + nickVal + ')' : uidVal) : 'Pendiente';
+          summaryTotal.textContent = amountText;
+          whatsappPreview.textContent = buildMessage(true);
+
+          const isReady = /^\d{7,12}$/.test(uidVal) && nickVal.length >= 2 && whatsappInput.value.replace(/\D/g, '').length >= 7;
+          if (isReady) {
+            sendWhatsappLink.href = 'https://wa.me/' + WHATSAPP_STORE + '?text=' + encodeURIComponent(buildMessage(false));
+            sendWhatsappLink.target = '_blank';
+            sendWhatsappLink.rel = 'noopener noreferrer';
+          } else {
+            sendWhatsappLink.href = '#recarga';
+            sendWhatsappLink.removeAttribute('target');
+            sendWhatsappLink.removeAttribute('rel');
+          }
+        }
+
+        function setStatus(text, tone) {
+          verificationStatus.textContent = text;
+          verificationStatus.className = 'text-xs font-medium ' + (
+            tone === 'success' ? 'text-emerald-400' :
+            tone === 'error' ? 'text-rose-400' :
+            tone === 'warn' ? 'text-amber-300' : 'text-slate-400'
+          );
+        }
+
+        async function lookupPlayer(uid) {
+          if (playerCache.has(uid)) {
+            const cached = playerCache.get(uid);
+            lastDetectedUid = uid;
+            nicknameInput.value = cached.name;
+            nicknameInput.readOnly = true;
+            setStatus('Jugador verificado: ' + cached.name + (cached.meta ? ' · ' + cached.meta : ''), 'success');
+            updateCheckoutUI();
+            return;
+          }
+
+          if (lookupController) lookupController.abort();
+          lookupController = new AbortController();
+          nicknameInput.readOnly = false;
+          setStatus('Detectando jugador en Free Fire en tiempo real...', 'warn');
+
+          try {
+            const res = await fetch('https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=' + encodeURIComponent(uid), {
+              signal: lookupController.signal
+            });
+            const data = await res.json().catch(function () { return null; });
+
+            if (res.ok && data && data.name) {
+              const metaParts = [];
+              if (data.region_name) metaParts.push(data.region_name);
+              if (data.level) metaParts.push('Nivel ' + data.level);
+              const meta = metaParts.join(' · ');
+
+              playerCache.set(uid, { name: data.name, meta: meta });
+              lastDetectedUid = uid;
+              nicknameInput.value = data.name;
+              nicknameInput.readOnly = true;
+              setStatus('Jugador verificado: ' + data.name + (meta ? ' · ' + meta : ''), 'success');
+              updateCheckoutUI();
+              return;
+            }
+
+            // Respaldo secundario
+            const fallbackRes = await fetch('https://api.isan.eu.org/nickname/ff?id=' + encodeURIComponent(uid), {
+              signal: lookupController.signal
+            });
+            const fallbackData = await fallbackRes.json().catch(function () { return null; });
+            if (fallbackRes.ok && fallbackData && fallbackData.name) {
+              playerCache.set(uid, { name: fallbackData.name, meta: 'Global' });
+              lastDetectedUid = uid;
+              nicknameInput.value = fallbackData.name;
+              nicknameInput.readOnly = true;
+              setStatus('Jugador verificado: ' + fallbackData.name, 'success');
+              updateCheckoutUI();
+              return;
+            }
+
+            setStatus('No pudimos obtener el Nickname automáticamente ahora. Pulsa Verificar o escríbelo manualmente.', 'warn');
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            setStatus('Servicio temporalmente ocupado. Pulsa Verificar para reintentar o escribe tu Nickname.', 'warn');
+          }
+        }
+
+        uidInput.addEventListener('input', function () {
+          const clean = uidInput.value.replace(/\D/g, '').slice(0, 12);
+          uidInput.value = clean;
+          uidError.classList.add('hidden');
+
+          if (lastDetectedUid && clean !== lastDetectedUid) {
+            lastDetectedUid = '';
+            nicknameInput.value = '';
+            nicknameInput.readOnly = false;
+          }
+
+          clearTimeout(lookupTimer);
+          if (!clean) {
+            setStatus('Ingresa tu ID numérico de Free Fire (7 a 12 dígitos).', 'muted');
+            updateCheckoutUI();
+            return;
+          }
+          if (!/^\d{7,12}$/.test(clean)) {
+            setStatus('Faltan ' + Math.max(0, 7 - clean.length) + ' dígitos mínimos para buscar al jugador.', 'error');
+            updateCheckoutUI();
+            return;
+          }
+
+          lookupTimer = setTimeout(function () {
+            lookupPlayer(clean);
+          }, 450);
+          updateCheckoutUI();
+        });
+
+        verifyBtn.addEventListener('click', function () {
+          const clean = uidInput.value.trim();
+          if (/^\d{7,12}$/.test(clean)) {
+            lookupPlayer(clean);
+          }
+        });
+
+        nicknameInput.addEventListener('input', function () {
+          nicknameError.classList.add('hidden');
+          updateCheckoutUI();
+        });
+
+        whatsappInput.addEventListener('input', function () {
+          whatsappError.classList.add('hidden');
+          updateCheckoutUI();
+        });
+
+        copBtn.addEventListener('click', function () {
+          displayCurrency = 'COP';
+          copBtn.className = 'min-h-[36px] rounded-md bg-amber-400 px-3 py-1.5 text-xs font-semibold text-slate-950 whitespace-nowrap';
+          usdBtn.className = 'min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap';
+          renderPackages();
+        });
+
+        usdBtn.addEventListener('click', function () {
+          displayCurrency = 'USD';
+          usdBtn.className = 'min-h-[36px] rounded-md bg-amber-400 px-3 py-1.5 text-xs font-semibold text-slate-950 whitespace-nowrap';
+          copBtn.className = 'min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap';
+          renderPackages();
+        });
+
+        document.querySelectorAll('.payment-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeMethod = btn.getAttribute('data-method');
+            document.querySelectorAll('.payment-tab').forEach(function (b) {
+              const active = b.getAttribute('data-method') === activeMethod;
+              b.className = active
+                ? 'payment-tab min-h-[40px] rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-slate-950'
+                : 'payment-tab min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white';
+            });
+            if (activeMethod === 'nequi') copBtn.click();
+            else usdBtn.click();
+            updateCheckoutUI();
+          });
+        });
+
+        copyAccountBtn.addEventListener('click', function () {
+          navigator.clipboard && navigator.clipboard.writeText(METHODS[activeMethod].accountValue);
+          copyAccountBtn.textContent = 'Copiado ✓';
+          setTimeout(function () { copyAccountBtn.textContent = 'Copiar'; }, 1600);
+        });
+
+        copyAmountBtn.addEventListener('click', function () {
+          const val = METHODS[activeMethod].currency === 'COP'
+            ? String(selectedPkg.cop)
+            : selectedPkg.usd.toFixed(2);
+          navigator.clipboard && navigator.clipboard.writeText(val);
+          copyAmountBtn.textContent = 'Copiado ✓';
+          setTimeout(function () { copyAmountBtn.textContent = 'Copiar monto'; }, 1600);
+        });
+
+        regenOrderBtn.addEventListener('click', function () {
+          orderCode = String(Math.floor(1000 + Math.random() * 9000));
+          updateCheckoutUI();
+        });
+
+        sendWhatsappLink.addEventListener('click', function (e) {
+          let valid = true;
+          if (!/^\d{7,12}$/.test(uidInput.value.trim())) {
+            uidError.textContent = 'Ingresa tu ID de jugador válido (7 a 12 dígitos).';
+            uidError.classList.remove('hidden');
+            uidInput.focus();
+            valid = false;
+          }
+          if (nicknameInput.value.trim().length < 2) {
+            nicknameError.textContent = 'Espera a que se detecte o escribe tu Nickname exacto.';
+            nicknameError.classList.remove('hidden');
+            if (valid) nicknameInput.focus();
+            valid = false;
+          }
+          if (whatsappInput.value.replace(/\D/g, '').length < 7) {
+            whatsappError.textContent = 'Ingresa tu número de WhatsApp por si algo sale mal.';
+            whatsappError.classList.remove('hidden');
+            if (valid) whatsappInput.focus();
+            valid = false;
+          }
+          if (!valid) e.preventDefault();
+        });
+
+        renderPackages();
+        updateCheckoutUI();
+      })();
+    </script>
+  </body>
+</html>
