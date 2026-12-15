@@ -6,10 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel administrativo | xLW Store</title>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
-
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       padding: 20px;
@@ -17,7 +15,6 @@
       color: white;
       font-family: Arial, sans-serif;
     }
-
     .box {
       max-width: 950px;
       margin: 35px auto;
@@ -25,7 +22,6 @@
       padding: 24px;
       border-radius: 16px;
     }
-
     h1 { color: #fbbf24; }
     input, button, select {
       padding: 13px;
@@ -34,20 +30,17 @@
       margin: 6px 0;
       font-size: 15px;
     }
-
     input {
       width: 100%;
       max-width: 400px;
       display: block;
     }
-
     button {
       background: #fbbf24;
       color: #111;
       font-weight: bold;
       cursor: pointer;
     }
-
     .order {
       background: #1c2940;
       padding: 16px;
@@ -55,13 +48,36 @@
       border-radius: 12px;
       overflow-wrap: anywhere;
     }
-
     .muted { color: #aab5c8; }
     #panel { display: none; }
     #message { color: #fbbf24; }
+    #proofModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.9);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #proofModal img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      margin: 12px auto;
+    }
+    .modalContent {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      background: #111a2b;
+      padding: 18px;
+      border-radius: 14px;
+    }
   </style>
 </head>
-
 <body>
   <div class="box">
     <h1>xLW Store</h1>
@@ -69,13 +85,9 @@
 
     <section id="login">
       <input id="email" type="email"
-        placeholder="Correo administrador"
-        autocomplete="username">
-
+        placeholder="Correo administrador" autocomplete="username">
       <input id="password" type="password"
-        placeholder="Contraseña"
-        autocomplete="current-password">
-
+        placeholder="Contraseña" autocomplete="current-password">
       <button id="loginBtn">Iniciar sesión</button>
     </section>
 
@@ -86,6 +98,14 @@
       <button id="logoutBtn">Cerrar sesión</button>
       <div id="orders"></div>
     </section>
+  </div>
+
+  <div id="proofModal">
+    <div class="modalContent">
+      <h2>Comprobante de pago</h2>
+      <img id="proofImage" alt="Comprobante de pago">
+      <button id="closeProof">Cerrar imagen</button>
+    </div>
   </div>
 
 <script>
@@ -99,8 +119,11 @@ const login = document.getElementById("login");
 const panel = document.getElementById("panel");
 const message = document.getElementById("message");
 const ordersBox = document.getElementById("orders");
+const proofModal = document.getElementById("proofModal");
+const proofImage = document.getElementById("proofImage");
 
 let jwt = "";
+let proofUrl = "";
 
 async function getToken() {
   const result = await account.createJWT();
@@ -156,7 +179,6 @@ document.getElementById("loginBtn").onclick = async () => {
   message.textContent = "Verificando acceso...";
 
   try {
-    // Reutiliza la sesión si ya existe.
     try {
       await account.get();
     } catch {
@@ -190,6 +212,10 @@ function showOrders(orders) {
       " | Valor: " + order.amount +
       " | Pago: " + order.method +
       " | WhatsApp: " + order.whatsapp;
+
+    const date = document.createElement("p");
+    date.className = "muted";
+    date.textContent = "Fecha: " + (order.createdAt || "No disponible");
 
     const status = document.createElement("p");
     status.className = "muted";
@@ -242,10 +268,78 @@ function showOrders(orders) {
       }
     };
 
-    card.append(details, status, select, save);
+    card.append(details, date, status);
+
+    if (order.proof) {
+      const proofButton = document.createElement("button");
+      proofButton.textContent = "Ver comprobante";
+
+      proofButton.onclick = () => viewProof(order.proof);
+
+      card.appendChild(proofButton);
+    } else {
+      const noProof = document.createElement("p");
+      noProof.className = "muted";
+      noProof.textContent = "Este pedido no tiene comprobante.";
+      card.appendChild(noProof);
+    }
+
+    card.append(select, save);
     ordersBox.appendChild(card);
   });
 }
+
+async function viewProof(fileId) {
+  try {
+    message.textContent = "Cargando comprobante...";
+
+    await getToken();
+
+    const response = await fetch(
+      "/.netlify/functions/admin-proof?id=" +
+      encodeURIComponent(fileId),
+      {
+        headers: {
+          Authorization: "Bearer " + jwt
+        }
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.error || "No se pudo abrir la imagen");
+    }
+
+    const blob = await response.blob();
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type)) {
+      throw new Error("El archivo recibido no es una imagen válida");
+    }
+
+    if (proofUrl) {
+      URL.revokeObjectURL(proofUrl);
+    }
+
+    proofUrl = URL.createObjectURL(blob);
+    proofImage.src = proofUrl;
+    proofModal.style.display = "flex";
+
+    message.textContent = "Comprobante cargado";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+document.getElementById("closeProof").onclick = () => {
+  proofModal.style.display = "none";
+  proofImage.removeAttribute("src");
+
+  if (proofUrl) {
+    URL.revokeObjectURL(proofUrl);
+    proofUrl = "";
+  }
+};
 
 document.getElementById("refreshBtn").onclick = async () => {
   try {
@@ -265,7 +359,6 @@ document.getElementById("logoutBtn").onclick = async () => {
   panel.style.display = "none";
   login.style.display = "block";
   ordersBox.replaceChildren();
-
   document.getElementById("password").value = "";
   message.textContent = "Sesión cerrada";
 };
