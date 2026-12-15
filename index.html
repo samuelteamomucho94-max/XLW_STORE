@@ -20,14 +20,21 @@ input,select{width:100%;padding:14px;margin:8px 0 15px;border-radius:9px;border:
 .package.active{border:2px solid #fbbf24;background:#292414}
 .package strong{display:block;color:#fbbf24;margin-bottom:7px}
 .package small{color:#c4cede}
-button{width:100%;border:0;border-radius:10px;padding:15px;background:#fbbf24;color:#111;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+button{border:0;border-radius:10px;padding:13px;background:#fbbf24;color:#111;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#submit{width:100%;padding:16px;font-size:16px}
 #nickname{color:#4ade80;font-size:14px;min-height:20px}
 #message{padding:12px;border-radius:8px;margin-top:12px;display:none;overflow-wrap:anywhere}
 .success{background:#123b2b;color:#86efac}
 .error{background:#451c24;color:#fecaca}
 .note{font-size:13px;color:#aab5c8;line-height:1.5}
+.payment-card{background:#0b1423;border:1px solid #34445c;border-radius:12px;padding:16px;margin:12px 0}
+.payment-name{color:#fbbf24;font-weight:bold;font-size:14px}
+.payment-value{font-size:20px;font-weight:bold;overflow-wrap:anywhere;margin:10px 0}
+.payment-owner{font-size:15px;color:#dce4f2;margin:8px 0}
+.copy-btn{width:100%;background:#26364e;color:white;margin-top:8px}
 .price{color:#fbbf24;font-weight:bold}
+#preview{display:none;max-width:100%;max-height:240px;border-radius:10px;margin:10px 0}
 footer{text-align:center;color:#8290a5;padding:25px;font-size:12px}
 </style>
 </head>
@@ -57,14 +64,28 @@ footer{text-align:center;color:#8290a5;padding:25px;font-size:12px}
 <option value="paypal">PayPal - USD</option>
 <option value="binance">Binance Pay - USD</option>
 </select>
-<div id="payment" class="note"></div>
+<div id="payment"></div>
 </section>
 
 <section class="panel">
 <h2>4. Datos del pedido</h2>
+
 <label>Tu número de contacto</label>
 <input id="whatsapp" inputmode="tel" placeholder="Número de contacto">
-<p class="note">Al enviar, tu pedido quedará pendiente de revisión. No se realizará ninguna recarga automática.</p>
+
+<label>Comprobante de pago (obligatorio)</label>
+<input id="proof" type="file" accept="image/jpeg,image/png,image/webp">
+
+<img id="preview" alt="Vista previa del comprobante">
+
+<p class="note">
+Adjunta una imagen clara del comprobante. Formatos permitidos: JPG, PNG o WEBP. Máximo 5 MB.
+</p>
+
+<p class="note">
+Tu pedido quedará pendiente de revisión. La recarga será manual después de verificar el pago.
+</p>
+
 <button id="submit">Registrar pedido</button>
 <div id="message"></div>
 </section>
@@ -82,6 +103,24 @@ const packages=[
  {diamonds:6160,cop:144180,usd:4540}
 ];
 
+const paymentAccounts={
+ nequi:{
+  name:"NEQUI",
+  value:"3148548582",
+  owner:"Titular: Samuel Martínez"
+ },
+ paypal:{
+  name:"PAYPAL",
+  value:"andresdavidmartinez190@gmail.com",
+  owner:"Cuenta de pago PayPal"
+ },
+ binance:{
+  name:"BINANCE PAY",
+  value:"evertupapa2015@gmail.com",
+  owner:"Cuenta de pago Binance"
+ }
+};
+
 let selected=0;
 let playerName="";
 let lookupTimer;
@@ -91,6 +130,7 @@ const $=id=>document.getElementById(id);
 function moneyCOP(n){
  return "$"+n.toLocaleString("es-CO")+" COP";
 }
+
 function moneyUSD(cents){
  return "$"+(cents/100).toFixed(2)+" USD";
 }
@@ -110,17 +150,47 @@ function renderPackages(){
   });
  });
 }
+
 renderPackages();
+
+async function copyPayment(){
+ const method=$("method").value;
+ const value=paymentAccounts[method].value;
+
+ try{
+  await navigator.clipboard.writeText(value);
+  $("copyMessage").textContent="¡Dato copiado correctamente!";
+ }catch(error){
+  const temp=document.createElement("textarea");
+  temp.value=value;
+  document.body.appendChild(temp);
+  temp.select();
+  const copied=document.execCommand("copy");
+  temp.remove();
+  $("copyMessage").textContent=copied
+   ?"¡Dato copiado correctamente!"
+   :"No se pudo copiar. Selecciona el dato manualmente.";
+ }
+}
 
 function updatePayment(){
  const method=$("method").value;
- const messages={
-  nequi:"Nequi: 3148548582",
-  paypal:"PayPal: andresdavidmartinez190@gmail.com",
-  binance:"Binance Pay: evertupapa2015@gmail.com"
- };
- $("payment").textContent=messages[method];
+ const account=paymentAccounts[method];
+
+ $("payment").innerHTML=`
+  <div class="payment-card">
+   <div class="payment-name">${account.name}</div>
+   <div class="payment-value">${account.value}</div>
+   <div class="payment-owner">${account.owner}</div>
+   <button type="button" class="copy-btn" id="copyPayment">
+    Copiar ${method==="nequi"?"número":"cuenta"}
+   </button>
+   <div id="copyMessage" class="note"></div>
+  </div>
+ `;
+ $("copyPayment").addEventListener("click",copyPayment);
 }
+
 $("method").addEventListener("change",updatePayment);
 updatePayment();
 
@@ -161,8 +231,34 @@ async function lookupUID(){
 
 $("uid").addEventListener("input",()=>{
  clearTimeout(lookupTimer);
+ playerName="";
  $("nickname").textContent="Esperando UID...";
  lookupTimer=setTimeout(lookupUID,600);
+});
+
+$("proof").addEventListener("change",()=>{
+ const file=$("proof").files[0];
+ $("preview").style.display="none";
+
+ if(!file)return;
+
+ const allowed=["image/jpeg","image/png","image/webp"];
+
+ if(!allowed.includes(file.type)){
+  $("proof").value="";
+  showMessage("Solo se permiten imágenes JPG, PNG o WEBP.","error");
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  $("proof").value="";
+  showMessage("El comprobante no puede superar 5 MB.","error");
+  return;
+ }
+
+ $("preview").src=URL.createObjectURL(file);
+ $("preview").style.display="block";
+ $("message").style.display="none";
 });
 
 function showMessage(message,type){
@@ -177,6 +273,7 @@ $("submit").addEventListener("click",async()=>{
  const whatsapp=$("whatsapp").value.trim();
  const method=$("method").value;
  const pkg=packages[selected];
+ const file=$("proof").files[0];
 
  $("message").style.display="none";
 
@@ -195,10 +292,41 @@ $("submit").addEventListener("click",async()=>{
   return;
  }
 
+ if(!file){
+  showMessage("Debes adjuntar el comprobante de pago.","error");
+  return;
+ }
+
+ const allowed=["image/jpeg","image/png","image/webp"];
+
+ if(!allowed.includes(file.type)||file.size>5*1024*1024){
+  showMessage("El comprobante debe ser JPG, PNG o WEBP y pesar máximo 5 MB.","error");
+  return;
+ }
+
  button.disabled=true;
- button.textContent="Registrando pedido...";
+ button.textContent="Subiendo comprobante...";
 
  try{
+  const form=new FormData();
+  form.append("file",file);
+
+  const uploadResponse=await fetch(
+   "/.netlify/functions/upload-proof",
+   {
+    method:"POST",
+    body:form
+   }
+  );
+
+  const uploadResult=await uploadResponse.json();
+
+  if(!uploadResponse.ok||!uploadResult.success){
+   throw new Error(uploadResult.error||"No se pudo subir el comprobante.");
+  }
+
+  button.textContent="Registrando pedido...";
+
   const amount=method==="nequi"?pkg.cop:pkg.usd;
 
   const response=await fetch("/.netlify/functions/orders",{
@@ -210,7 +338,8 @@ $("submit").addEventListener("click",async()=>{
     package:pkg.diamonds+" diamantes",
     amount,
     method,
-    whatsapp
+    whatsapp,
+    proof:uploadResult.fileId
    })
   });
 
@@ -221,12 +350,13 @@ $("submit").addEventListener("click",async()=>{
   }
 
   showMessage(
-   "¡Pedido registrado! Tu número de pedido es: "+result.id+
-   ". Estado: pendiente de revisión. La recarga se realizará manualmente después de verificar el pago.",
+   "¡Pedido registrado! Número: "+result.id+
+   ". Comprobante recibido. Estado: pendiente de revisión.",
    "success"
   );
 
   button.textContent="Pedido registrado";
+
  }catch(error){
   showMessage(error.message||"Error al registrar el pedido.","error");
   button.disabled=false;
@@ -235,5 +365,4 @@ $("submit").addEventListener("click",async()=>{
 });
 </script>
 </body>
-  </html>
-  
+</html>
