@@ -19,16 +19,16 @@ export default async (request) => {
       package: packageName,
       amount,
       method,
-      whatsapp
+      whatsapp,
+      proof
     } = await request.json();
 
-    // Validar datos
     if (!/^\d{7,12}$/.test(String(uid || ""))) {
       return json({ error: "UID inválido" }, 400);
     }
 
-    if (!nickname || !packageName || !whatsapp) {
-      return json({ error: "Faltan datos del pedido" }, 400);
+    if (!nickname || !packageName || !whatsapp || !proof) {
+      return json({ error: "Debes completar todos los datos y adjuntar el comprobante" }, 400);
     }
 
     const prices = {
@@ -57,20 +57,31 @@ export default async (request) => {
       return json({ error: "Precio incorrecto" }, 400);
     }
 
-    // Configuración de Appwrite
     const endpoint = process.env.APPWRITE_ENDPOINT?.replace(/\/+$/, "");
     const project = process.env.APPWRITE_PROJECT_ID;
     const database = process.env.APPWRITE_DATABASE_ID;
     const table = process.env.APPWRITE_TABLE_ID;
+    const bucket = process.env.APPWRITE_BUCKET_ID;
     const key = process.env.APPWRITE_API_KEY;
 
-    if (!endpoint || !project || !database || !table || !key) {
-      return json({
-        error: "Falta configurar una variable de Appwrite en Netlify"
-      }, 500);
+    if (!endpoint || !project || !database || !table || !bucket || !key) {
+      return json({ error: "Falta configurar Appwrite en Netlify" }, 500);
     }
 
-    // Crear pedido
+    const fileResponse = await fetch(
+      `${endpoint}/storage/buckets/${encodeURIComponent(bucket)}/files/${encodeURIComponent(proof)}`,
+      {
+        headers: {
+          "X-Appwrite-Project": project,
+          "X-Appwrite-Key": key
+        }
+      }
+    );
+
+    if (!fileResponse.ok) {
+      return json({ error: "El comprobante no existe o no es válido" }, 400);
+    }
+
     const response = await fetch(
       `${endpoint}/tablesdb/${encodeURIComponent(database)}/tables/${encodeURIComponent(table)}/rows`,
       {
@@ -90,26 +101,18 @@ export default async (request) => {
             method,
             whatsapp: String(whatsapp).slice(0, 30),
             status: "pendiente",
-            createdAt: new Date().toISOString()
+            createdAt: new Date().toISOString(),
+            proof: String(proof)
           }
         })
       }
     );
 
-    const responseText = await response.text();
-    let result = {};
-
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      result = {};
-    }
+    const result = await response.json();
 
     if (!response.ok) {
       return json({
-        error: `Appwrite ${response.status}: ${
-          result.message || result.type || "Error al guardar el pedido"
-        }`
+        error: result.message || "Error al guardar el pedido"
       }, 400);
     }
 
@@ -120,8 +123,6 @@ export default async (request) => {
     }, 201);
 
   } catch (error) {
-    return json({
-      error: "Error interno al procesar el pedido"
-    }, 500);
+    return json({ error: "Error interno al procesar el pedido" }, 500);
   }
 };
