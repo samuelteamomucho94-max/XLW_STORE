@@ -1,4 +1,3 @@
-
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -55,10 +54,18 @@ export default async (request) => {
     const result = await response.json();
 
     if (!response.ok) {
-      return json({ error: result.message || "Error al consultar pedidos" }, 500);
+      return json({
+        error: result.message || "Error al consultar pedidos"
+      }, 500);
     }
 
-    return json({ success: true, orders: result.rows || [] });
+    return json({
+      success: true,
+      orders: (result.rows || []).map(order => ({
+        ...order,
+        proof: order.proof || null
+      }))
+    });
 
   } catch (error) {
     return json({ error: "Error interno del servidor" }, 500);
