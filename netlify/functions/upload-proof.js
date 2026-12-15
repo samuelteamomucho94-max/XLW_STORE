@@ -46,7 +46,6 @@ export default async (request) => {
       new Blob([await file.arrayBuffer()], { type: file.type }),
       file.name || "comprobante"
     );
-    upload.append("permissions", JSON.stringify([]));
 
     const response = await fetch(
       `${endpoint}/storage/buckets/${encodeURIComponent(bucket)}/files`,
